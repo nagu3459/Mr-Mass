@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MR .Mass</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Instagram Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+        font-family: Consolas, monospace;
+        color: #00ff00;
+        text-align: center;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    .container {
+        position: relative;
+        top: 40vh;
+    }
+
+    h1 {
+        font-size: 35px;
+        font-weight: bold;
+        animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+        0% { text-shadow: 2px 2px red; }
+        25% { text-shadow: -2px -2px blue; }
+        50% { text-shadow: 2px -2px lime; }
+        75% { text-shadow: -2px 2px red; }
+        100% { text-shadow: 2px 2px blue; }
+    }
+
+    .instagram-icon {
+        font-size: 60px;
+        margin-top: 20px;
+        color: #00ff00;
+        transition: 0.3s;
+    }
+
+    .instagram-icon:hover {
+        transform: scale(1.2);
+        color: #ffffff;
+    }
+
+    .insta-link {
+        display: block;
+        margin-top: 15px;
+        color: #00ff00;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .insta-link:hover {
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <h1>꧁☠MR .Mass꧂</h1>
+
+    <div>
+        <a href="https://www.instagram.com/nagabhushan_18_/" target="_blank">
+            <i class="fab fa-instagram instagram-icon"></i>
+        </a>
+    </div>
+
+    <a class="insta-link" href="https://www.instagram.com/nagabhushan_18_/" target="_blank">
+        https://www.instagram.com/nagabhushan_18_/
+    </a>
+</div>
+
+<script>
+    var canvas = document.getElementById("matrix");
+    var ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    var letters = "01";
+    letters = letters.split("");
+
+    var fontSize = 14;
+    var columns = canvas.width / fontSize;
+
+    var drops = [];
+    for (var x = 0; x < columns; x++)
+        drops[x] = 1;
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#0F0";
+        ctx.font = fontSize + "px monospace";
+
+        for (var i = 0; i < drops.length; i++) {
+            var text = letters[Math.floor(Math.random() * letters.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+                drops[i] = 0;
+
+            drops[i]++;
+        }
+    }
+
+    setInterval(draw, 33);
+</script>
+
+</body>
+</html>
